@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tannaya, lodge sur l’eau à Palmarin</title>
+<meta name="description" content="Des cases sur pilotis au bord des bolongs, à Palmarin, dans le Sine-Saloum.">
+<meta name="theme-color" content="#101a40">
+<link rel="preload" href="polices/Belleza.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101a40'/%3E%3Cpath fill='%23ffc873' d='M4 17L16 5l12 12h-4v9H8v-9z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="barre">
+  <a class="barre-nom" href="#arrivee">Tannaya</a>
+  <button class="horloge" type="button" id="ouvrir" aria-label="Voir le programme des 24 heures" aria-expanded="false" aria-controls="programme"><span id="heure">18</span><i>h</i><span id="minute">40</span></button>
+  <a class="barre-lien" href="#reserver">Réserver</a>
+</header>
+<nav class="programme" id="programme" aria-label="Les 24 heures" hidden>
+  <button type="button" class="fermer" id="fermer">Fermer</button>
+  <ol>
+    <li><a href="#arrivee"><b>18 h 40</b>L’arrivée</a></li><li><a href="#feu"><b>21 h</b>Le feu</a></li><li><a href="#etoiles"><b>22 h 45</b>Les étoiles</a></li>
+    <li><a href="#cases"><b>23 h 45</b>La case</a></li><li><a href="#maree"><b>6 h 40</b>La marée</a></li><li><a href="#pirogue"><b>7 h</b>La pirogue</a></li>
+    <li><a href="#matieres"><b>10 h</b>Le tour du lieu</a></li><li><a href="#table"><b>12 h 30</b>La table</a></li><li><a href="#route"><b>16 h 10</b>La route</a></li><li><a href="#reserver"><b>18 h 40</b>Réserver</a></li>
+  </ol>
+</nav>
+
+<main>
+  <section class="arrivee" id="arrivee">
+    <div class="plan">
+      <div class="scene">
+        <picture><source media="(min-aspect-ratio: 1/1)" srcset="img/arrivee-large.webp"><img class="calque" src="img/arrivee.webp" alt="Un ponton de bois mène à un grand baobab entouré de cases sur pilotis, au coucher du soleil"></picture>
+        <div class="nuit nuit-fond"></div>
+        <canvas class="etoiles" aria-hidden="true"></canvas>
+        <h1 class="nom">Tannaya</h1>
+        <picture><source media="(min-aspect-ratio: 1/1)" srcset="img/arrivee-large-avant.webp"><img class="calque" src="img/arrivee-avant.webp" alt=""></picture>
+        <div class="nuit nuit-avant"></div>
+        <div class="lueurs" aria-hidden="true"></div>
+      </div>
+      <div class="voile"></div>
+      <div class="arrivee-texte">
+        <p class="accroche">Neuf cases sur l’eau, à Palmarin.</p>
+        <a class="bouton" href="#reserver">Réserver une nuit</a>
+      </div>
+      <p class="arrivee-nuit">La nuit tombe.<br>On vous attend pour le&nbsp;feu.</p>
+    </div>
+  </section>
+
+  <section class="film" id="feu">
+    <div class="plan">
+      <video muted loop playsinline preload="metadata" poster="img/feu-debut.webp" src="video/feu.mp4" aria-label="Un feu de camp sur la plage, sous la Voie lactée"></video>
+      <div class="voile voile-feu"></div>
+      <div class="film-texte film-haut">
+        <div class="etape"><h2>Le feu s’allume à 21 h.</h2><p>Poisson grillé, pieds dans le sable. Puis on sert le thé, trois fois.</p></div>
+        <div class="etape"><h2>Le premier thé est amer.</h2><p>On parle de la route, du boulot, du réseau qui ne passe pas.</p></div>
+        <div class="etape"><h2>Le deuxième est plus doux.</h2><p>Quelqu’un du village commence une histoire.</p></div>
+        <div class="etape"><h2>Au troisième, plus personne ne regarde l’heure.</h2></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ciel" id="etoiles">
+    <div class="plan">
+      <canvas id="carte-ciel" role="img" aria-label="Orion, puis les grandes étoiles d’hiver autour d’elle"></canvas>
+      <div class="film-texte film-haut">
+        <div class="etape"><h2>Levez la tête, c’est Orion.</h2><p>Trois étoiles alignées, et vous l’avez trouvée.</p></div>
+        <div class="etape"><h2>Ici, aucun lampadaire.</h2><p>En décembre, vers 23 h, six grandes étoiles font cercle autour d’elle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cases" id="cases">
+    <div class="plan">
+      <div class="hublot">
+        <canvas class="mer" id="mer" role="img" aria-label="La mer sous la lune, puis au lever du soleil"></canvas>
+        <div class="chambre"><img src="img/suite-nuit.webp" alt="Une case ronde la nuit : le lit sous sa moustiquaire, une lampe allumée, la porte ouverte sur la mer"></div>
+      </div>
+      <div class="cases-ombre"></div>
+      <h2 class="cases-titre">Dormir au&#8209;dessus de l’eau.</h2>
+      <ul class="liste">
+        <li><button type="button" data-case="eau"><b>Case de l’eau</b><span>2 personnes, terrasse sur la mer</span><em>85 000 F</em></button></li>
+        <li><button type="button" data-case="baobab"><b>Case du baobab</b><span>2 personnes, au pied de l’arbre</span><em>65 000 F</em></button></li>
+        <li><button type="button" data-case="famille"><b>Grande case</b><span>5 personnes, deux chambres</span><em>120 000 F</em></button></li>
+      </ul>
+      <p class="mer-texte mer-nuit">Laissez la porte ouverte.</p>
+      <p class="mer-texte mer-aube">C’est le soleil qui réveille.</p>
+    </div>
+  </section>
+
+  <section class="maree" id="maree">
+    <div class="maree-eau" aria-hidden="true"><img class="coque" src="img/pirogue-coque.webp" alt="" loading="lazy"><svg preserveAspectRatio="none" viewBox="0 0 1200 60"><path id="houle" d=""/></svg></div>
+    <div class="maree-texte">
+      <h2>Ici, c’est la mer qui décide.</h2>
+      <p class="maree-etat" aria-live="polite"><b id="etat">La mer est haute.</b><span id="conseil"></span></p>
+    </div>
+    <div class="maree-reglage">
+      <svg viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path id="courbe" d=""/></svg><i id="point" aria-hidden="true"></i>
+      <input type="range" id="heure-maree" min="0" max="1440" step="10" value="420" aria-label="Heure de la journée">
+      <p><label for="heure-maree">Faites glisser l’heure</label><output id="lue">7 h 00</output></p>
+    </div>
+  </section>
+
+  <section class="film" id="pirogue">
+    <div class="plan">
+      <video muted loop playsinline preload="metadata" poster="img/pirogue-debut.webp" src="video/pirogue.mp4" aria-label="Une pirogue peinte glisse dans la mangrove au lever du jour"></video>
+      <div class="voile voile-pirogue"></div>
+      <div class="film-texte film-bas">
+        <div class="etape"><h2>À 7 h, la pirogue part.</h2><p>Une heure et demie dans la mangrove, avant la chaleur. Le café est à bord.</p></div>
+        <div class="etape"><h2>Les aigrettes d’abord.</h2><p>Elles décollent toujours les premières.</p></div>
+        <div class="etape"><h2>Puis le martin&#8209;pêcheur, si on se tait.</h2></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="matieres" id="matieres">
+    <div class="plan">
+      <div class="rail">
+        <h2>Tout vient d’ici.</h2>
+        <figure><img src="img/rond-baobab.webp" alt="" loading="lazy"><figcaption><b>Le baobab</b>Il était là avant nous. On a posé les cases autour.</figcaption></figure>
+        <figure><img src="img/rond-paille.webp" alt="" loading="lazy"><figcaption><b>La paille</b>Le toit respire : à midi, la case reste fraîche.</figcaption></figure>
+        <figure><img src="img/rond-indigo.webp" alt="" loading="lazy"><figcaption><b>L’indigo</b>Un tissu teint à la main sur chaque lit, jamais deux fois le même.</figcaption></figure>
+        <figure><img src="img/rond-peinture.webp" alt="" loading="lazy"><figcaption><b>La peinture</b>Chaque pêcheur a ses couleurs. On reconnaît sa pirogue de loin.</figcaption></figure>
+        <figure><img src="img/rond-lanterne.webp" alt="" loading="lazy"><figcaption><b>La lanterne</b>Vingt suffisent pour tout le lodge. Le reste, c’est la lune.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="table" id="table">
+    <div class="soleil" aria-hidden="true"></div>
+    <h2>À midi, on mange ensemble.</h2>
+    <div class="menu">
+      <details name="menu" open><summary>Thiéboudiène</summary><p>Le poisson de ce matin, le riz rouge, les légumes du jardin. Un seul grand bol pour toute la table.</p></details>
+      <details name="menu"><summary>Huîtres de palétuvier</summary><p>Elles poussent sur les racines de la mangrove. Grillées au feu de bois, avec du citron vert.</p></details>
+      <details name="menu"><summary>Yassa au poisson</summary><p>Des oignons qui ont fondu longtemps, du citron, un peu de piment à côté.</p></details>
+      <details name="menu"><summary>Bissap glacé</summary><p>Fleurs d’hibiscus et menthe. On vous en resservira.</p></details>
+    </div>
+    <p class="table-note">Une allergie, un enfant difficile ? Dites-le la veille, la cuisine s’adapte.</p>
+  </section>
+
+  <section class="route" id="route">
+    <div class="plan">
+      <svg class="carte" viewBox="0 0 400 640" role="img" aria-label="Carte simplifiée : la route de l’aéroport à Palmarin, par Mbour et Joal">
+        <path class="terre" id="terre"/><g id="bolongs"></g><path class="piste" id="piste"/><path class="trajet" id="trajet"/><g id="villes"></g><circle class="voiture" id="voiture" r="7"/>
+      </svg>
+      <div class="route-texte">
+        <h2>Partez à 16 h, arrivez pour le soleil.</h2>
+        <p>Depuis l’aéroport Blaise&#8209;Diagne, la route descend le long de l’océan. On peut venir vous chercher.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reserver" id="reserver">
+    <div class="frise" aria-hidden="true"></div>
+    <form class="resa">
+      <h2>Il est de nouveau 18 h 40. Vous restez&nbsp;?</h2>
+      <div class="nuits">
+        <button type="button" id="moins" aria-label="Une nuit de moins">−</button>
+        <p><output id="nuits" aria-live="polite">2</output><span id="mot-nuits">nuits</span></p>
+        <button type="button" id="plus" aria-label="Une nuit de plus">+</button>
+      </div>
+      <fieldset>
+        <legend>Votre case</legend>
+        <label><input type="radio" name="case" value="eau" checked><span>Case de l’eau</span></label>
+        <label><input type="radio" name="case" value="baobab"><span>Case du baobab</span></label>
+        <label><input type="radio" name="case" value="famille"><span>Grande case</span></label>
+      </fieldset>
+      <p class="total"><strong id="total">170 000 F</strong><span>petit déjeuner, feu et pirogue compris</span></p>
+      <button class="bouton bouton-jour" type="submit">Demander ces nuits</button>
+      <p class="reponse" role="status"></p>
+    </form>
+    <div class="questions">
+      <h3>Avant de venir</h3>
+      <details><summary>Et les moustiques ?</summary><p>Il y en a. Chaque lit a sa moustiquaire, et on laisse un répulsif dans la case.</p></details>
+      <details><summary>On vient avec des enfants ?</summary><p>Oui. La grande case a deux chambres, et les pontons ont une rambarde de ce côté.</p></details>
+      <details><summary>Il y a du réseau ?</summary><p>Du wifi près de la table. Dans les cases, non, et c’est voulu.</p></details>
+      <details><summary>Quelle est la meilleure saison ?</summary><p>De novembre à mai : il fait sec, et les oiseaux migrateurs sont là.</p></details>
+    </div>
+    <footer>Site de démonstration. Tannaya est un lieu imaginaire, ses prix, ses horaires et ses marées aussi. Carte simplifiée.</footer>
+  </section>
+</main>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/mer.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
