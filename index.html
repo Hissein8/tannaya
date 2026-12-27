@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="decor" aria-hidden="true"></canvas>
 <header class="barre">
   <a class="barre-nom" href="#arrivee">Tannaya</a>
   <button class="horloge" type="button" id="ouvrir" aria-label="Voir le programme des 24 heures" aria-expanded="false" aria-controls="programme"><span id="heure">18</span><i>h</i><span id="minute">40</span></button>
@@ -24,6 +25,7 @@
     <li><a href="#matieres"><b>10 h</b>Le tour du lieu</a></li><li><a href="#table"><b>12 h 30</b>La table</a></li><li><a href="#route"><b>16 h 10</b>La route</a></li><li><a href="#reserver"><b>18 h 40</b>Réserver</a></li>
   </ol>
 </nav>
+<div class="passage" id="passage" aria-hidden="true"><p class="passage-heure"><span id="ph">18</span><i>h</i><span id="pm">40</span></p><p class="passage-lieu" id="passage-lieu"></p></div>
 
 <main>
   <section class="arrivee" id="arrivee">
@@ -48,7 +50,7 @@
 
   <section class="film" id="feu">
     <div class="plan">
-      <video muted loop playsinline preload="metadata" poster="img/feu-debut.webp" src="video/feu.mp4" aria-label="Un feu de camp sur la plage, sous la Voie lactée"></video>
+      <video muted loop playsinline preload="none" data-film="feu" aria-label="Un feu de camp sur la plage, sous la Voie lactée"></video>
       <div class="voile voile-feu"></div>
       <div class="film-texte film-haut">
         <div class="etape"><h2>Le feu s’allume à 21 h.</h2><p>Poisson grillé, pieds dans le sable. Puis on sert le thé, trois fois.</p></div>
@@ -72,8 +74,8 @@
   <section class="cases" id="cases">
     <div class="plan">
       <div class="hublot">
-        <canvas class="mer" id="mer" role="img" aria-label="La mer sous la lune, puis au lever du soleil"></canvas>
-        <div class="chambre"><img src="img/suite-nuit.webp" alt="Une case ronde la nuit : le lit sous sa moustiquaire, une lampe allumée, la porte ouverte sur la mer"></div>
+        <div class="mer"></div>
+        <div class="chambre"><img loading="lazy" src="img/suite-nuit.webp" alt="Une case ronde la nuit : le lit sous sa moustiquaire, une lampe allumée, la porte ouverte sur la mer"></div>
       </div>
       <div class="cases-ombre"></div>
       <h2 class="cases-titre">Dormir au&#8209;dessus de l’eau.</h2>
@@ -88,21 +90,23 @@
   </section>
 
   <section class="maree" id="maree">
-    <div class="maree-eau" aria-hidden="true"><img class="coque" src="img/pirogue-coque.webp" alt="" loading="lazy"><svg preserveAspectRatio="none" viewBox="0 0 1200 60"><path id="houle" d=""/></svg></div>
-    <div class="maree-texte">
-      <h2>Ici, c’est la mer qui décide.</h2>
-      <p class="maree-etat" aria-live="polite"><b id="etat">La mer est haute.</b><span id="conseil"></span></p>
-    </div>
-    <div class="maree-reglage">
-      <svg viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path id="courbe" d=""/></svg><i id="point" aria-hidden="true"></i>
-      <input type="range" id="heure-maree" min="0" max="1440" step="10" value="420" aria-label="Heure de la journée">
-      <p><label for="heure-maree">Faites glisser l’heure</label><output id="lue">7 h 00</output></p>
+    <div class="plan">
+      <div class="flot" aria-hidden="true"><img class="reflet" src="img/pirogue-reflet.webp" alt="" loading="lazy"><div class="coque"><img src="img/pirogue-coque.webp" alt="" loading="lazy"><img class="sombre" src="img/pirogue-coque-nuit.webp" alt="" loading="lazy"></div></div>
+      <div class="maree-texte">
+        <h2>Ici, c’est la mer qui décide.</h2>
+        <p class="maree-etat" aria-live="polite"><b id="etat">La mer est haute.</b><span id="conseil"></span></p>
+      </div>
+      <div class="maree-reglage">
+        <svg viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path id="courbe" d=""/></svg><i class="point" id="point" aria-hidden="true"></i>
+        <input type="range" id="heure-maree" min="0" max="1439" step="1" value="400" aria-label="Heure de la journée">
+        <p><label for="heure-maree">Faites glisser l’heure</label><output id="lue">6 h 40</output></p>
+      </div>
     </div>
   </section>
 
   <section class="film" id="pirogue">
     <div class="plan">
-      <video muted loop playsinline preload="metadata" poster="img/pirogue-debut.webp" src="video/pirogue.mp4" aria-label="Une pirogue peinte glisse dans la mangrove au lever du jour"></video>
+      <video muted loop playsinline preload="none" data-film="pirogue" aria-label="Une pirogue peinte glisse dans la mangrove au lever du jour"></video>
       <div class="voile voile-pirogue"></div>
       <div class="film-texte film-bas">
         <div class="etape"><h2>À 7 h, la pirogue part.</h2><p>Une heure et demie dans la mangrove, avant la chaleur. Le café est à bord.</p></div>
@@ -116,17 +120,17 @@
     <div class="plan">
       <div class="rail">
         <h2>Tout vient d’ici.</h2>
-        <figure><img src="img/rond-baobab.webp" alt="" loading="lazy"><figcaption><b>Le baobab</b>Il était là avant nous. On a posé les cases autour.</figcaption></figure>
-        <figure><img src="img/rond-paille.webp" alt="" loading="lazy"><figcaption><b>La paille</b>Le toit respire : à midi, la case reste fraîche.</figcaption></figure>
-        <figure><img src="img/rond-indigo.webp" alt="" loading="lazy"><figcaption><b>L’indigo</b>Un tissu teint à la main sur chaque lit, jamais deux fois le même.</figcaption></figure>
-        <figure><img src="img/rond-peinture.webp" alt="" loading="lazy"><figcaption><b>La peinture</b>Chaque pêcheur a ses couleurs. On reconnaît sa pirogue de loin.</figcaption></figure>
-        <figure><img src="img/rond-lanterne.webp" alt="" loading="lazy"><figcaption><b>La lanterne</b>Vingt suffisent pour tout le lodge. Le reste, c’est la lune.</figcaption></figure>
+        <figure><span class="rond"><img src="img/rond-baobab.webp" alt="" loading="lazy"></span><figcaption><b>Le baobab</b>Il était là avant nous. On a posé les cases autour.</figcaption></figure>
+        <figure><span class="rond"><img src="img/rond-paille.webp" alt="" loading="lazy"></span><figcaption><b>La paille</b>Le toit respire : à midi, la case reste fraîche.</figcaption></figure>
+        <figure><span class="rond"><img src="img/rond-indigo.webp" alt="" loading="lazy"></span><figcaption><b>L’indigo</b>Un tissu teint à la main sur chaque lit, jamais deux fois le même.</figcaption></figure>
+        <figure><span class="rond"><img src="img/rond-peinture.webp" alt="" loading="lazy"></span><figcaption><b>La peinture</b>Chaque pêcheur a ses couleurs. On reconnaît sa pirogue de loin.</figcaption></figure>
+        <figure><span class="rond"><img src="img/rond-lanterne.webp" alt="" loading="lazy"></span><figcaption><b>La lanterne</b>Vingt suffisent pour tout le lodge. Le reste, c’est la lune.</figcaption></figure>
+        <figure><span class="rond midi"></span><figcaption><b>Midi</b>Le soleil est juste au-dessus. On passe à table.</figcaption></figure>
       </div>
     </div>
   </section>
 
   <section class="table" id="table">
-    <div class="soleil" aria-hidden="true"></div>
     <h2>À midi, on mange ensemble.</h2>
     <div class="menu">
       <details name="menu" open><summary>Thiéboudiène</summary><p>Le poisson de ce matin, le riz rouge, les légumes du jardin. Un seul grand bol pour toute la table.</p></details>
@@ -150,8 +154,8 @@
   </section>
 
   <section class="reserver" id="reserver">
-    <div class="frise" aria-hidden="true"></div>
     <form class="resa">
+      <button class="retour" type="button" id="retour" hidden></button>
       <h2>Il est de nouveau 18 h 40. Vous restez&nbsp;?</h2>
       <div class="nuits">
         <button type="button" id="moins" aria-label="Une nuit de moins">−</button>
@@ -175,13 +179,15 @@
       <details><summary>Il y a du réseau ?</summary><p>Du wifi près de la table. Dans les cases, non, et c’est voulu.</p></details>
       <details><summary>Quelle est la meilleure saison ?</summary><p>De novembre à mai : il fait sec, et les oiseaux migrateurs sont là.</p></details>
     </div>
+    <div class="frise" aria-hidden="true"></div>
     <footer>Site de démonstration. Tannaya est un lieu imaginaire, ses prix, ses horaires et ses marées aussi. Carte simplifiée.</footer>
   </section>
 </main>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
-<script src="js/mer.js"></script>
+<script src="js/temps.js"></script>
+<script src="js/scene.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
