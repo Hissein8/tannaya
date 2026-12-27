@@ -272,8 +272,11 @@ if (decor3D) decor3D.charger().then(ok => {
   decor3D.suite().then(preparer);
 });
 /* première visite : le navigateur prépare ses effets (carte du ciel, curseur, ronds) pendant un temps mort, pas au moment où l'on arrive dessus */
+let bouge = 0; addEventListener('scroll', () => bouge = performance.now(), { passive: true });
 function preparer() {
-  if (calme || scrollY > bornes[1].f) return; if (lenis.isScrolling || saut) { setTimeout(preparer, 400); return }
+  if (calme || scrollY > bornes[1].f) return; if (performance.now() - bouge < 900 || saut) {      // jamais pendant que l'on défile
+    setTimeout(preparer, 400); return
+  }
   ciel.p = 1; ciel.q = 0; dessinerCiel(); if (window.createImageBitmap) createImageBitmap(cc, 0, 0, 1, 1).then(b => b.close(), () => 0);
   const d = document.createElement('div'); d.className = 'repetition'; d.inert = true; d.setAttribute('aria-hidden', 'true');
   for (const x of ['.maree-reglage', '.rail .rond', '.midi']) { const c = $(x).cloneNode(true); c.removeAttribute('style'); [c, ...c.querySelectorAll('[id]')].forEach(y => y.removeAttribute('id')); c.querySelectorAll('img').forEach(y => y.remove()); d.append(c) }
